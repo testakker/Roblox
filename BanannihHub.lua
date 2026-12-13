@@ -1,35 +1,31 @@
-local function getService(name)
-    local service = game:GetService(name)
+const function getService(name)
+    const service = game:GetService(name)
     return if cloneref then cloneref(service) else service
 end
 
 -- Services
-local UserInputService = getService("UserInputService")
-local HttpService = getService("HttpService")
-local TweenService = getService("TweenService")
-local Players = getService("Players")
-local CoreGui = getService("CoreGui")
-local RunService = getService("RunService")
-local GuiService = getService("GuiService")
+const UserInputService = getService("UserInputService")
+const HttpService = getService("HttpService")
+const TweenService = getService("TweenService")
+const Players = getService("Players")
+const CoreGui = getService("CoreGui")
+const RunService = getService("RunService")
+const GuiService = getService("GuiService")
 
 -- Creating folders and fonts for ui
-local MainFolder = "Banannih Hub"
---local FontsFolder = MainFolder .. "/Fonts"
+const MainFolder = "Banannih Hub"
 
-local hasFilesystem = type(makefolder) == "function" and type(isfolder) == "function" and type(writefile) == "function"
-local hasAssetCloner = type(getcustomasset) == "function" or type(get_custom_asset) == "function"
-local getAsset = getcustomasset or get_custom_asset
+const hasFilesystem = type(makefolder) == "function" and type(isfolder) == "function" and type(writefile) == "function"
+const hasAssetCloner = type(getcustomasset) == "function" or type(get_custom_asset) == "function"
 
 if not hasFilesystem or not hasAssetCloner then
     return warn("Your executor is trash and does not support getcustomasset!")
 end
 
 pcall(makefolder, MainFolder)
-pcall(makefolder, FontsFolder)
 
-local HubId = 90215166517629
---local BanannihHubUi = game:GetObjects("rbxassetid://"..HubId)[1]
-local success, objects = pcall(function()
+const HubId = 90215166517629
+const success, objects = pcall(function()
     return game:GetObjects("rbxassetid://" .. HubId)
 end)
 
@@ -52,8 +48,7 @@ else
 	BanannihHubUi.Parent = CoreGui
 end
 getgenv().CurrentlyRunningStuff = getgenv().CurrentlyRunningStuff or {}
---getgenv().HubCapturedThreads = getgenv().HubCapturedThreads or {}
---print(getgenv().BanannihHubUi)
+
 if getgenv().BanannihHubUi and getgenv().BanannihHubUi ~= nil then
 coroutine.wrap(function(...)
     pcall(function()
@@ -65,16 +60,7 @@ coroutine.wrap(function(...)
             end
         end
         table.clear(getgenv().CurrentlyRunningStuff)
-        --[[
-        for _, oldThread in ipairs(getgenv().HubCapturedThreads) do
-            if typeof(oldThread) == "thread" then
-                pcall(task.cancel, oldThread)
-            end
-        end
-        table.clear(getgenv().HubCapturedThreads)
-        ]]--
         getgenv().BanannihHubUi = BanannihHubUi
-		--print(getgenv().BanannihHubUi.Parent, getgenv().BanannihHubUi.Name)
     end)
 end)()
 else
@@ -83,15 +69,15 @@ end
 
 if BanannihHubUi.Enabled == false then BanannihHubUi.Enabled = true end
 BanannihHubUi.ZIndexBehavior = Enum.ZIndexBehavior.Sibling -- Ik it will be this by default, but just to be safe
-local Main = BanannihHubUi.Main
-local TabList = Main.TabList
-local Elements = Main.Elements
-local Drag = Main.Drag
-local Notice = BanannihHubUi.Notice
-local HideHubButton = Main.HideHub.ActualButton -- I am LAZY to redo and make it look better, just ignore this shit, man
-local CloseUIButton = Main.CloseHub
-local TabTemplates = TabList.Templates
-local ElementsTemplates = Elements.Templates
+const Main = BanannihHubUi.Main
+const TabList = Main.TabList
+const Elements = Main.Elements
+const Drag = Main.Drag
+const Notice = BanannihHubUi.Notice
+const HideHubButton = Main.HideHub.ActualButton -- I am LAZY to redo and make it look better, just ignore this shit, man
+const CloseUIButton = Main.CloseHub
+const TabTemplates = TabList.Templates
+const ElementsTemplates = Elements.Templates
 
 for _, v in Elements:GetChildren() do
     if v:IsA("CanvasGroup") then
@@ -108,7 +94,7 @@ for _, v in TabList:GetChildren() do
     end
 end
 
-local HubLibrary = {
+const HubLibrary = {
     Theme = {
         Default = {}, -- color and do some stuff yeah
 
@@ -118,7 +104,7 @@ local HubLibrary = {
 local SelectedTheme = HubLibrary.Theme.Default
 local ToggleUiKey = Enum.KeyCode.RightControl
 
-local function ChangeTheme(Theme)
+const function ChangeTheme(Theme)
     if typeof(Theme) == 'string' then
 		SelectedTheme = HubLibrary.Theme[Theme]
 	elseif typeof(Theme) == 'table' then
@@ -136,12 +122,12 @@ local CurrentlyRunningStuff = getgenv().CurrentlyRunningStuff
 local UIposBeforeClosing = nil
 local animating = false
 
-local function CloseUi()
+const function CloseUi()
 	animating = true
 	UIposBeforeClosing = Main.Position
 	TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {Position = Main.Position + UDim2.new(0,0,0.1,0)}):Play()
 	TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupColor3 = Color3.fromRGB(0,0,0)}):Play()
-	local waittween = TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 1})
+	const waittween = TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 1})
 	waittween:Play()
 	waittween.Completed:Wait()
 	Main.Visible = false
@@ -151,13 +137,13 @@ local function CloseUi()
 	if Notice.Visible == true then Notice.Visible = false end
 end
 
-local function OpenUi()
+const function OpenUi()
 	Notice.Visible = false
 	animating = true
 	Main.Visible = true
 	TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {Position = UIposBeforeClosing}):Play()
 	TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupColor3 = Color3.fromRGB(255,255,255)}):Play()
-	local waittween = TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 0})
+	const waittween = TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 0})
 	waittween:Play()
 	waittween.Completed:Wait()
 	animating = false
@@ -171,7 +157,7 @@ CloseUIButton.MouseButton1Click:Connect(function()
 	UIposBeforeClosing = Main.Position
 	TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {Position = Main.Position + UDim2.new(0,0,0.1,0)}):Play()
 	TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupColor3 = Color3.fromRGB(0,0,0)}):Play()
-	local waittween = TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 1})
+	const waittween = TweenService:Create(Main, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 1})
 	waittween:Play()
 	waittween.Completed:Wait()
 	Main.Visible = false
@@ -196,9 +182,9 @@ local DRAG_SPEED = 0.25
 local DRAG_START = nil
 local START_POS = nil
 
-local function updateInput(input)
-	local delta = input.Position - DRAG_START
-	local position = UDim2.new(
+const function updateInput(input)
+	const delta = input.Position - DRAG_START
+	const position = UDim2.new(
 		START_POS.X.Scale,
 		START_POS.X.Offset + delta.X,
 		START_POS.Y.Scale,
@@ -251,7 +237,7 @@ function HubLibrary:CreateWindow(Settings)
         SelectedTheme = HubLibrary.Theme[Settings.Theme]
     end
 
-    local success, result = pcall(function()
+    const success, result = pcall(function()
         return Settings.ToggleUIKeybind.EnumType == Enum.KeyCode
     end)
     
@@ -260,7 +246,7 @@ function HubLibrary:CreateWindow(Settings)
     end
 
     -- Window
-    local Window = {}
+    const Window = {}
 
     function Window:CreateTab(Name, img)
         local TabObj = TabTemplates:FindFirstChild("Template"):Clone()
@@ -283,7 +269,7 @@ function HubLibrary:CreateWindow(Settings)
 
 
         -- Tab
-        local Tab = {}
+        const Tab = {}
 
 		-- Tab Switched
 		TabObj.MouseButton1Click:Connect(function()
@@ -295,7 +281,7 @@ function HubLibrary:CreateWindow(Settings)
 							if elem.Name == CanvasList.Name and (elem.Visible == true or CurrentAnimatedTab == elem)  then
 							else
 								TweenService:Create(elem, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupColor3 = Color3.fromRGB(0,0,0)}):Play()
-								local waittween = TweenService:Create(elem, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 1})
+								const waittween = TweenService:Create(elem, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 1})
 								waittween:Play()
 								waittween.Completed:Wait()
 								elem.Visible = false
@@ -306,7 +292,7 @@ function HubLibrary:CreateWindow(Settings)
 				task.wait(0.3)
 				CanvasList.Visible = true
 				TweenService:Create(CanvasList, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupColor3 = Color3.fromRGB(255,255,255)}):Play()
-				local waittween = TweenService:Create(CanvasList, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 0})
+				const waittween = TweenService:Create(CanvasList, TweenInfo.new(0.3, Enum.EasingStyle.Exponential, Enum.EasingDirection.Out), {GroupTransparency = 0})
 				waittween:Play()
 				waittween.Completed:Wait()
 			end)
@@ -318,8 +304,8 @@ function HubLibrary:CreateWindow(Settings)
             -- Doing this, so if ToggleSettings.CurrentValue is alredy True, it will execute code inside Callback func
 			if ToggleSettings.CurrentValue == true then
 				print("THIS IS TEST! "..ToggleSettings.CurrentValue)
-	            local success, response = pcall(function() 
-	                local anothercall = task.spawn(function() ToggleSettings.Callback(ToggleSettings.CurrentValue) end)
+	            const success, response = pcall(function() 
+	                const anothercall = task.spawn(function() ToggleSettings.Callback(ToggleSettings.CurrentValue) end)
 	                table.insert(CurrentlyRunningStuff, anothercall) -- PLEASE remember and ADD a feature in setting that lets you disable currently running functions if they were running but plr setted toggle val to false
 	            end)
 			end
@@ -331,18 +317,18 @@ function HubLibrary:CreateWindow(Settings)
             Toggle.Visible = true
 
             -- Stuff for Animating
-            local ToggleModel = Toggle.ToggleModel
-            local ball = ToggleModel.Frame
-            local ToggleGreenBack = ToggleModel.ToggleGreenBack
-            local BtnActivate = ToggleModel.BtnActivate
-            local folder = ToggleGreenBack.Folder
-            local t = TweenService
-            local function AnimateToBlack()
+            const ToggleModel = Toggle.ToggleModel
+            const ball = ToggleModel.Frame
+            const ToggleGreenBack = ToggleModel.ToggleGreenBack
+            const BtnActivate = ToggleModel.BtnActivate
+            const folder = ToggleGreenBack.Folder
+            const t = TweenService
+            const function AnimateToBlack()
                 for _, v in folder:GetChildren() do
                     task.delay(0.05, function() v.Visible = true end)
                 end
 
-                local ballpos = UDim2.new(0.03, 0,0.071, 0)
+                const ballpos = UDim2.new(0.03, 0,0.071, 0)
                 ToggleGreenBack.UIGradient.Enabled = false
                 t:Create(ball, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {Position = ballpos}):Play()
                 t:Create(ball.Shadow, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {BackgroundColor3 = Color3.fromRGB(21,21,21)}):Play()
@@ -352,11 +338,11 @@ function HubLibrary:CreateWindow(Settings)
                 t:Create(ToggleGreenBack, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {BackgroundColor3 = Color3.fromRGB(34,34,34)}):Play()
             end
 
-            local function AnimateToGreen()
+            const function AnimateToGreen()
             	for _, v in folder:GetChildren() do
                     task.delay(0.07, function() v.Visible = false end)
                 end
-                local ballpos = UDim2.new(0.56, 0,0.071, 0)--0.4, 0,0.857, 0 for a joke
+                const ballpos = UDim2.new(0.56, 0,0.071, 0)--0.4, 0,0.857, 0 for a joke
                 ToggleGreenBack.UIGradient.Enabled = true
                 t:Create(ball, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {Position = ballpos}):Play()
                 t:Create(ball.Shadow, TweenInfo.new(0.2, Enum.EasingStyle.Sine), {BackgroundColor3 = Color3.fromRGB(149, 229, 125)}):Play()
@@ -381,15 +367,106 @@ function HubLibrary:CreateWindow(Settings)
                     AnimateToGreen()
                 end
 
-                local Success, Response = pcall(function()
+                const Success, Response = pcall(function()
 
 					--if debugX then warn('Running toggle \''..ToggleSettings.Name..'\' (Interact)') end
-                    local call = task.spawn(function() ToggleSettings.Callback(ToggleSettings.CurrentValue) end)
+                    const call = task.spawn(function() ToggleSettings.Callback(ToggleSettings.CurrentValue) end)
                     table.insert(CurrentlyRunningStuff, call)
-				        end)
+				    end)
             end)
 
-        return ToggleSettings
+            return ToggleSettings
+        end
+
+        -- Slider
+        function Tab:CreateSlider(SliderSettings)
+            local SliderValue = {}
+
+            local Slider = ElementsTemplates:FindFirstChild("Slider"):Clone()
+            Slider.Parent = List
+			Slider.Name = SliderSettings.Name
+			Slider.Title.Text = SliderSettings.Name
+			Slider.Visible = true
+
+            const Canvas = Slider.Frame.CanvasGroup
+            local Sliderbar = Canvas.sliderbar
+            local Sliderbtn = Slider.Frame.sliderbtn
+            local value = Sliderbtn.value
+
+            local ClickSound = Instance.new("Sound")
+            ClickSound.Name = "SliderTickSound"
+            ClickSound.SoundId = "rbxassetid://10066931761" 
+            ClickSound.Volume = 0.5
+            ClickSound.Pitch = 1.2
+            ClickSound.Parent = game:GetService("SoundService")
+
+            const function updateSlider(percentage, playSound)
+                percentage = math.clamp(percentage,0,1)
+                
+                local targetPosition = UDim2.new(percentage-1,0,0,0)
+                const MinValue = SliderSettings.Range[1]
+                const MaxValue = SliderSettings.Range[2]
+                const Increment = SliderSettings.Increment
+                local rawValue = MinValue + (MaxValue - MinValue) * percentage
+
+                local snappedValue = math.round(rawValue / Increment) * Increment
+
+                snappedValue = math.clamp(snappedValue, MinValue, MaxValue)
+
+                local snappedPercentage = (snappedValue - MinValue) / (MaxValue - MinValue)
+                
+                TweenService:Create(Sliderbar, TweenInfo.new(0.05, Enum.EasingStyle.Quint), {Position = targetPosition}):Play()
+                Sliderbtn.Position = UDim2.new(percentage,0,0.5,0)
+                --local currentFOV = math.round(MIN_FOV + (MAX_FOV - MIN_FOV) * percentage)
+                value.Text = tostring(tonumber(string.format("%.2f", snappedValue)))
+                if playSound and snappedValue ~= SliderSettings.CurrentValue then
+                    local Success, Response = pcall(function()
+						SliderSettings.Callback(snappedValue)
+					end)
+                    local e_sound = ClickSound:Clone()
+                    e_sound.Parent = game:GetService("SoundService")
+                    e_sound:Play()
+                    game:GetService("Debris"):AddItem(e_sound, 1)
+                    SliderSettings.CurrentValue = snappedValue
+                end
+            end
+
+            const function SetSliderValue(targetValue, shouldPlaySound)
+                const MinValue = SliderSettings.Range[1]
+                const MaxValue = SliderSettings.Range[2]
+                const calculatedPercentage = (targetValue - MinValue) / (MaxValue - MinValue)
+                updateSlider(calculatedPercentage, shouldPlaySound)
+            end
+
+            SetSliderValue(SliderSettings.CurrentValue, false)
+
+            local isDragging = false
+            const function startDrag(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton1 then --and not checkcaller()
+                    isDragging = true
+                end
+            end
+
+            Canvas.ignore.InputBegan:Connect(startDrag)
+            Slider.Frame.sliderbtn.InputBegan:Connect(startDrag)
+
+            UserInputService.InputEnded:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                    isDragging = false
+                end
+            end)
+
+            UserInputService.InputChanged:Connect(function(input)
+                if isDragging and input.UserInputType == Enum.UserInputType.MouseMovement then --and not checkcaller()
+                    local sliderWidth = Canvas.ignore.AbsoluteSize.X
+                    local mouseX = input.Position.X - Canvas.ignore.AbsolutePosition.X
+                    local newPercentage = mouseX / sliderWidth
+
+                    updateSlider(newPercentage, true)
+                end
+            end)
+
+            return SliderSettings
         end
 
         return Tab
